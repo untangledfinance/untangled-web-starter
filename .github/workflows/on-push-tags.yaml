@@ -1,0 +1,15 @@
+on:
+  push:
+    tags:
+      - '*'
+
+jobs:
+  push:
+    name: 'Release'
+    uses: ./.github/workflows/template.yaml
+    secrets: inherit
+    with:
+      ENV: release
+      REGISTRY: ghcr.io/${{ github.repository_owner }}
+      IMAGE_NAME: untangled-web-starter
+      VERSION: ${{ github.ref_name }}

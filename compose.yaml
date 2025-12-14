@@ -1,0 +1,20 @@
+services:
+  app:
+    build: .
+    image: untangled-web-starter:$VERSION
+    command:
+      - --module
+      - main
+    environment:
+      - VERSION=$VERSION
+      - DESCRIPTION=$DESCRIPTION
+      - PORT=$PORT
+    env_file:
+      - $ENV.env
+    ports:
+      - $PORT:$PORT
+    networks:
+      - untangled
+
+networks:
+  untangled: {}
