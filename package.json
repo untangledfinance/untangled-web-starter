@@ -7,7 +7,8 @@
   },
   "scripts": {
     "dev": "bun run --hot --env-file=.env src/index.ts",
-    "start": "bun run --env-file=.env src/index.ts",
+    "build": "bun build --target=bun --minify-whitespace --minify-syntax --keep-names src/index.ts --outdir=dist",
+    "start": "bun run build && bun run --env-file=.env dist/index.js",
     "format": "bun run lint && prettier --write \"src/**/*.(ts|js|json)\" \"*.(ts|js|json)\"",
     "precommit": "lint-staged",
     "prepare": "husky",
@@ -16,7 +17,7 @@
     "format:check": "prettier --check \"src/**/*.(ts|js|json)\" \"*.(ts|js|json)\""
   },
   "dependencies": {
-    "untangled-web": "^1.0.130"
+    "untangled-web": "^1.0.132"
   },
   "devDependencies": {
     "@types/bun": "^1.3.4",
@@ -28,7 +29,7 @@
     "@trivago/prettier-plugin-sort-imports": "^5.2.2",
     "@typescript-eslint/eslint-plugin": "^8.49.0",
     "@typescript-eslint/parser": "^8.49.0",
-    "eslint": "^9.39.1",
+    "eslint": "^9.39.2",
     "eslint-plugin-unused-imports": "^4.3.0"
   }
 }

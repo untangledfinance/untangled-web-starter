@@ -1,12 +1,19 @@
-FROM oven/bun
+FROM oven/bun AS bundler
 WORKDIR /untangled
 COPY package.json .
 COPY bun.lock* .
 COPY tsconfig.json .
 RUN bun install
-COPY acl.json .
 COPY src/ src/
-ENV ENV=dev
-ARG VERSION
-ENV VERSION=${VERSION}
-ENTRYPOINT [ "bun", "./src/index.ts" ]
+RUN bun build \
+    --target=bun \
+    --minify-whitespace --minify-syntax \
+    --keep-names \
+    --outdir=./dist \
+    ./src/index.ts
+
+FROM oven/bun:alpine
+WORKDIR /untangled
+COPY acl.json .
+COPY --from=bundler /untangled/dist/ .
+ENTRYPOINT [ "bun", "index.js" ]
